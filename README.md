@@ -1,15 +1,28 @@
-# Science Olympiad Robot Tour (2023–2024)
+# Science Olympiad Robot Tour (micro:bit)
 
-A MakeCode micro:bit program for **Science Olympiad Robot Tour**. The robot drives, stops, and turns on a timed sequence while the micro:bit LED display shows which step of the run is active.
+A MakeCode TypeScript program for the **Science Olympiad Robot Tour** event (2023–2024). It runs on a BBC micro:bit and uses a timed sequence to drive straight, stop, and turn right—no field sensors required. The onboard LED matrix displays the active step number so you can follow the run while the robot moves.
 
-## How the Run Is Sequenced
+This project is published on MakeCode and can also be imported directly as a micro:bit extension.
 
-Button **A** turns the motors on. From there, the loop checks elapsed running time (`input.runningTime()`) and switches motion inside each time window:
+## Run Sequence
 
-- **0 to 5.0 s** — LED shows `2`, motors turn on, robot drives straight in small steps (`motion.driveStraight(5)`)
-- **At 5.0 s** — LED shows `3`, motors stop
-- **5.0 to 10.5 s** — LED shows `4`, motors turn on, robot turns right in small steps (`motion.turnRight(5)`)
-- **After 10.5 s** — LED shows `5` and the program pauses (commented lines in `main.ts` show an earlier test for turning and driving again)
+Press **Button A** to power on the motors. The `basic.forever` loop checks `input.runningTime()` and executes each motion inside its time window:
+
+| Elapsed Time | LED Display | Motor State | Action |
+| :--- | :---: | :---: | :--- |
+| $0\text{ ms} \text{ – } 4999\text{ ms}$ | `2` | ON | Drive straight in small steps (`driveStraight(5)`) |
+| $5000\text{ ms}$ | `3` | OFF | Stop motors |
+| $5001\text{ ms} \text{ – } 10499\text{ ms}$ | `4` | ON | Turn right in small steps (`turnRight(5)`) |
+| $\ge 10500\text{ ms}$ | `5` | OFF | Pause (end of run) |
+
+Commented-out lines near the end of `main.ts` show an earlier iteration testing an additional turn and straight segment.
+
+## Setup & Usage
+
+1. Open [MakeCode for micro:bit](https://makecode.microbit.org/).
+2. Import this repository URL (`https://github.com/danisid8002/robottour23-24`) as a project or extension.
+3. Flash to your micro:bit or test in the built-in MakeCode simulator.
+4. Press **Button A** to start the sequence.
 
 ## Source (`main.ts`)
 
@@ -41,7 +54,6 @@ basic.forever(function () {
     // }
     basic.pause(1000)
 })
-
 ## Use as Extension
 
 This repository can be added as an **extension** in MakeCode.
